@@ -1,9 +1,11 @@
 # @eternl/tools
 
-## Unreleased
+## 0.70.1
 
-- Move the source to a standalone repository under Apache-2.0 and ship third-party notices.
-- Keep the metadata JSON adapters at the root and in `/lib/json` while separating their implementation. Preserve large integers and distinct map keys during conversion.
+### Patch Changes
+
+- Move the library to its own repository under Apache-2.0. Include upstream notices in the package and pin the public Big dependency. Preserve the existing entry points, peer versions and serialization formats.
+- Preserve large integers and distinct map keys in tagged metadata JSON. Keep the JSON adapters at the root and in `/lib/json`.
 
 ## 0.70.0
 
