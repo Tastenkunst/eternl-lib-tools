@@ -1,0 +1,20 @@
+# @eternl/tools
+
+> Bech32, BLAKE2b, hex, logging and JSON utilities for TypeScript. Visibility: public. License: Apache-2.0.
+
+## Docs
+
+- [`README.md`](./README.md)
+- [`CHANGELOG.md`](./CHANGELOG.md)
+- [`package.json`](./package.json)
+
+## Entry Points
+
+- [`@eternl/tools`](./dist/index.d.mts)
+- [`@eternl/tools/lib/*`](./dist/lib/)
+- [`@eternl/tools/log`](./dist/log/index.d.mts)
+
+## Optional
+
+- [`LICENSE`](./LICENSE)
+- [`dist/`](./dist/)

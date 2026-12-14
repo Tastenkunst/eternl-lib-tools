@@ -1,0 +1,84 @@
+@eternl/tools
+Copyright 2026 Tastenkunst GmbH (Germany).
+
+Third-party code
+----------------
+
+The following adaptations retain their upstream terms.
+
+src/lib/math.ts (toFraction and gcd)
+Modified from ts-practical-fp by Karakatiza666.
+https://github.com/Karakatiza666/ts-practical-fp/blob/8b5ea69208c8b0682e8ff98da7ca0cf4d2b24f6f/src/math.ts
+https://github.com/Karakatiza666/ts-practical-fp/blob/8b5ea69208c8b0682e8ff98da7ca0cf4d2b24f6f/package.json
+
+src/lib/json.ts (deepMerge and cloning helpers)
+Modified from Object-Assign-Deep by Josh Cole.
+https://github.com/saikojosh/Object-Assign-Deep/blob/2f9608d0083638a7e6899e591792f5ede0cff6cf/objectAssignDeep.js
+https://github.com/saikojosh/Object-Assign-Deep/blob/2f9608d0083638a7e6899e591792f5ede0cff6cf/package.json
+
+Both projects declare the MIT license in their package manifests.
+
+The MIT License (MIT)
+
+Copyright (c) Karakatiza666 (ts-practical-fp)
+Copyright (c) Josh Cole (Object-Assign-Deep)
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+src/lib/crc8.ts (CRC-8)
+Partial reimplementation of node-crc by Alex Gorbatchev.
+https://github.com/alexgorbatchev/crc/tree/31fc3853e417b5fb5ec83335428805842575f699
+
+The MIT License (MIT)
+
+Copyright 2014 Alex Gorbatchev
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+src/lib/string.ts (createHash)
+Adapted from cyrb53 (c) 2018 bryc (github.com/bryc).
+Public domain with the following MIT fallback.
+https://github.com/bryc/code/blob/88c1317ea6f9b25c153afa9c369c365fed11b482/jshash/experimental/cyrb53.js
+https://github.com/bryc/code/blob/88c1317ea6f9b25c153afa9c369c365fed11b482/LICENSE
+
+Copyright (c) 2024 bryc
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
