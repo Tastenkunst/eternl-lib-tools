@@ -123,6 +123,24 @@ describe('@eternl/tools/log', () => {
     ])
   })
 
+  it('rejects unsafe numbers at every metadata depth and preserves exact integers', () => {
+
+    for (const unsafe of [ Number('9007199254740993'), Number.MIN_SAFE_INTEGER - 1, 1e21 ]) {
+
+      expect(() => createCborMetadataJsonFromJson(unsafe)).toThrow('bigint')
+      expect(() => createCborMetadataJsonFromJson([ 674, { list: [ unsafe ] } ])).toThrow('metadata.674.list[0]')
+      expect(() => createCborMetadataJsonFromJson([ unsafe, 'label' ])).toThrow('bigint')
+    }
+
+    const values              = [ Number.MAX_SAFE_INTEGER, Number.MIN_SAFE_INTEGER, 9007199254740993n, -9007199254740993n ]
+    const encoded             = createCborMetadataJsonFromJson(values)
+
+    expect(createJsonFromCborMetadataJson(encoded)).toEqual([
+      Number.MAX_SAFE_INTEGER, Number.MIN_SAFE_INTEGER, '9007199254740993', '-9007199254740993'
+    ])
+    expect(() => createCborMetadataJsonFromJson(0.5)).toThrow('floats')
+  })
+
   it('roundtrips nested plain metadata values through cbor metadata json', () => {
 
     const source              = [

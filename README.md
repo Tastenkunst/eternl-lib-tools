@@ -31,10 +31,13 @@ console.log(encodeBech32('pool', digest))
 
 The JSON module converts between plain JSON and CBOR metadata JSON. It does
 not encode binary CBOR. Pass large integers as `bigint` when constructing metadata.
+Numeric inputs outside the safe integer range throw an error.
 The reverse conversion returns decimal strings for integers outside
 JavaScript's safe range. Database serialization uses tagged values for buffers and
 `@eternl/big` integers. It rounds Big values with `toFixed(0)`. Use the same
 Big constructor as the package when serializing values.
+By default, `toUIJson` strips buffers. Pass `false` as its second argument to
+preserve buffers throughout nested objects and arrays.
 
 ## Development
 

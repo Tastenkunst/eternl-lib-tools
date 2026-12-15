@@ -107,9 +107,9 @@ const deserializeValue        = (value: unknown): unknown => {
   return copy
 }
 
-const trimUIJson              = (value: unknown, stripBytes: boolean = true): unknown => {
+const trimUIJson              = (value: unknown, stripBytes: boolean): unknown => {
 
-  if (Array.isArray(value))   { return value.map(item => trimUIJson(item)) }
+  if (Array.isArray(value))   { return value.map(item => trimUIJson(item, stripBytes)) }
 
   if (!isPlainObject(value))  { return value }
 
@@ -129,13 +129,7 @@ const trimUIJson              = (value: unknown, stripBytes: boolean = true): un
 
   for (const [ key, item ] of Object.entries(value)) {
 
-    //
-    // if (stripBytes && key === 'bytes') {
-    //
-    //   continue
-    // }
-
-    const value               = trimUIJson(item)
+    const value               = trimUIJson(item, stripBytes)
 
     if (value === null) {
 

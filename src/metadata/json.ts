@@ -217,6 +217,11 @@ const createCborMetadataMetadatumJsonFromJson = (
 
     if (!Number.isInteger(source)) { throw new Error(`${label}: floats not allowed in metadata`) }
 
+    if (!Number.isSafeInteger(source)) {
+
+      throw new Error(`${label}: use bigint for metadata integers outside the safe number range`)
+    }
+
     return {
       type:                   CBOR_METADATA_JSON_TYPE.INTEGER,
       value:                  source.toString()

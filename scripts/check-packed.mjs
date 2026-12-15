@@ -1,6 +1,6 @@
 import assert                 from 'node:assert/strict'
 import { execFileSync }       from 'node:child_process'
-import { copyFile, mkdir, mkdtemp, readFile, readdir, realpath, rename, rm, symlink, writeFile } from 'node:fs/promises'
+import { access, copyFile, mkdir, mkdtemp, readFile, readdir, realpath, rename, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir }             from 'node:os'
 import { join }               from 'node:path'
 
@@ -27,12 +27,20 @@ try {
   const manifest              = await readManifest(packed)
   const source                = await readManifest('.')
 
+  const index                 = await readFile(join(packed, 'llms.txt'), 'utf8')
+
+  for (const [, link] of index.matchAll(/\]\((\.\/[^)#]+)(?:#[^)]*)?\)/g)) {
+
+    await access(join(packed, link))
+  }
+
+  assert.deepEqual(await readFile(join(packed, 'CHANGELOG.md')), await readFile('CHANGELOG.md'))
   assert.equal(manifest.name, '@eternl/tools')
   assert.equal(manifest.publishConfig.access, 'public')
   assert.equal(manifest.license, 'Apache-2.0')
   assert.deepEqual(manifest.dependencies, source.dependencies)
   assert.deepEqual(manifest.peerDependencies, source.peerDependencies)
-  assert.deepEqual((await readdir(packed)).sort(), [ 'LICENSE', 'NOTICE', 'README.md', 'dist', 'llms.txt', 'package.json' ])
+  assert.deepEqual((await readdir(packed)).sort(), [ 'CHANGELOG.md', 'LICENSE', 'NOTICE', 'README.md', 'dist', 'llms.txt', 'package.json' ])
 
   for (const file of [ 'LICENSE', 'NOTICE', 'llms.txt' ]) {
 

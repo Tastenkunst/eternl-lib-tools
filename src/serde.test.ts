@@ -9,7 +9,22 @@ import Big                    from '@eternl/big'
 import {
   fromDbJson,
   toDbJson,
+  toUIJson,
 }                             from './serde'
+
+describe('UI serialization', () => {
+
+  it('honors the byte policy through nested objects and arrays', () => {
+
+    const bytes               = Buffer.from('abc')
+    const input               = { bytes, items: [ bytes, { bytes, coin: Big(42) } ] }
+
+    expect(toUIJson(input, false)).toEqual({ bytes, items: [ bytes, { bytes, coin: '42' } ] })
+    expect(toUIJson(input)).toEqual({ items: [ null, { coin: '42' } ] })
+    expect(toUIJson(input, true)).toEqual(toUIJson(input))
+    expect(input.bytes).toBe(bytes)
+  })
+})
 
 describe('db serde', () => {
 
