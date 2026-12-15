@@ -1,5 +1,11 @@
 # @eternl/tools
 
+## 0.71.1
+
+### Patch Changes
+
+- Resolve target time zone offsets at the requested wall time, preserving milliseconds and handling daylight saving gaps and overlaps.
+
 ## 0.71.0
 
 ### Minor Changes
