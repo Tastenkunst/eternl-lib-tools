@@ -1,9 +1,16 @@
 # @eternl/tools
 
-## Unreleased
+## 0.71.0
+
+### Minor Changes
 
 - Preserve array element and JSON clone types, accept unknown inputs for logging and guards, and type dynamic merge results as records. Keep later items when copying sparse lists and decode nested datum lists and zero or empty map keys.
+
+### Patch Changes
+
 - Include the changelog in the npm archive so the package index works offline. Reject unsafe numeric metadata inputs and preserve nested buffers when byte stripping is disabled.
+- Updated dependencies
+  - @eternl/big@0.71.0
 
 ## 0.70.1
 
