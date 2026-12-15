@@ -1,5 +1,16 @@
 # @eternl/tools
 
+## 0.72.0
+
+### Minor Changes
+
+- Update the internal library dependencies for the 0.72.0 release.
+
+### Patch Changes
+
+- Updated dependencies
+  - @eternl/big@0.72.0
+
 ## 0.71.1
 
 ### Patch Changes
