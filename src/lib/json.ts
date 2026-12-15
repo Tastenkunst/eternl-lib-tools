@@ -5,107 +5,89 @@ export {
   createJsonFromCborMetadataJson,
 }                             from '../metadata/json'
 
-export const json             = (obj: any) => JSON.parse(JSON.stringify(obj))
+// JSON-compatible records keep their shape. Date, Big and similar values
+// serialize through their own toJSON methods, including inside arrays.
+type Omitted                  = Function | symbol | undefined
+type JsonArrayItem<T>         = T extends Omitted ? null : JsonClone<T>
+type JsonClone<T>             = T extends { toJSON(): infer V } ? V
+                              : T extends Omitted ? never
+                              : T extends readonly unknown[] ? { [K in keyof T]: JsonArrayItem<T[K]> }
+                              : T extends object ? {
+                                  [K in keyof T as K extends symbol ? never : T[K] extends Omitted ? never : K]: JsonClone<T[K]>
+                                }
+                              : T
 
-export const getErrorMsg      = (err: any): string => err?.message ?? (typeof err === 'string' ? err : JSON.stringify(err))
+export const json             = <T>(obj: T): JsonClone<T> => JSON.parse(JSON.stringify(obj))
+
+export const getErrorMsg      = (err: unknown): string => {
+
+  if (typeof err === 'string') { return err }
+
+  if (err && typeof err === 'object' && 'message' in err && err.message != null) {
+
+    return String(err.message)
+  }
+
+  return JSON.stringify(err) ?? String(err)
+}
 
 // https://github.com/saikojosh/Object-Assign-Deep/blob/master/objectAssignDeep.js
 
-export const deepMerge        =  (target: any, _objects: any[] = [], _options?: { arrayBehaviour: 'replace' | 'merge' }) => {
+type JsonRecord               = Record<string, unknown>
+type MergeOptions             = { arrayBehaviour: 'replace' | 'merge' }
 
-  const options = {
+const isRecord                = (value: unknown): value is JsonRecord =>
+  value !== null && typeof value === 'object' && !Array.isArray(value)
 
-    arrayBehaviour:           _options?.arrayBehaviour ?? 'replace',
+const cloneValue              = (value: unknown): unknown => {
 
-  };
+  if (Array.isArray(value))   { return value.map(cloneValue) }
+  if (!isRecord(value))       { return value }
 
-  const objects               = _objects.map(object => object || {})
-  const output                = target || {}
+  const copy: JsonRecord      = {}
 
-  for (let i = 0; i < objects.length; i++) {
+  for (const [key, item] of Object.entries(value)) {
 
-    const object              = objects[i]
-    const keys                = Object.keys(object)
+    copy[key]                 = cloneValue(item)
+  }
 
-    for (let k = 0; k < keys.length; k++) {
+  return copy
+}
 
-      const key               = keys[k]!
-      const value             = object[key]
-      const type              = getTypeOf(value)
+export const deepMerge        = (
+  target:                     JsonRecord | null | undefined,
+  objects:                    readonly (JsonRecord | null | undefined)[] = [],
+  options?:                   MergeOptions
+): JsonRecord => {
 
-      const existingValueType = getTypeOf(output[key])
+  const output                = target ?? {}
 
-      if (type === 'object') {
+  for (const object of objects) {
 
-        if (existingValueType !== 'undefined') {
+    if (!object)              { continue }
 
-          const existingValue = (existingValueType === 'object' ? output[key] : {})
+    for (const [key, value] of Object.entries(object)) {
 
-          output[key]         = deepMerge({}, [existingValue, quickCloneObject(value)], options)
+      const existing          = output[key]
 
-        } else {
+      if (isRecord(value) && isRecord(existing)) {
 
-          output[key]         = quickCloneObject(value)
-        }
+        output[key]           = deepMerge({}, [existing, value], options)
+      }
 
-      } else if (type === 'array') {
+      else if (options?.arrayBehaviour === 'merge' && Array.isArray(existing) && Array.isArray(value)) {
 
-        if (existingValueType === 'array') {
+        output[key]           = existing.concat(value.map(cloneValue))
+      }
 
-          const newValue      = quickCloneArray(value)
+      else {
 
-          output[key]         = (options.arrayBehaviour === 'merge' ? output[key].concat(newValue) : newValue)
-
-        } else {
-
-          output[key]         = quickCloneArray(value)
-        }
-
-      } else {
-
-        output[key]           = value
+        output[key]           = cloneValue(value)
       }
     }
   }
 
   return output
-
-}
-
-const getTypeOf               = (input: any) => {
-
-       if (       input ===        null) { return 'null' }
-  else if (typeof input === 'undefined') { return 'undefined' }
-  else if (typeof input ===    'object') { return (Array.isArray(input) ? 'array' : 'object') }
-
-  return typeof input
-}
-
-const quickCloneObject        = (input: any) => {
-
-  const output: any           = {}
-
-  for (const key in input) {
-
-    if (!input.hasOwnProperty(key)) { continue }
-
-    output[key]               = cloneValue(input[key])
-  }
-
-  return output
-}
-
-const quickCloneArray         = (input: any[]): any[] => {
-
-  return input.map(cloneValue)
-}
-
-const cloneValue              = (value: any) => {
-
-       if (getTypeOf(value) === 'object') { return quickCloneObject(value) }
-  else if (getTypeOf(value) === 'array')  { return quickCloneArray( value)  }
-
-  return value
 }
 
 export const getKeyValue      = (input: string | null) => {

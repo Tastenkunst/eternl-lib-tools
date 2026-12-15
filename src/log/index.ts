@@ -6,12 +6,12 @@ export const el               = (msg: string, length: number = 30, space: string
 export const er               = (msg: string, length: number = 30, space: string = ' ') => ensureLength(msg, length, space, false)
 export const sl               = (msg: string, length: number = 30, space: string = ' ') =>           el(msg, length, space)
 
-export const warn             = (msg: string, ...args:any[]) => {
+export const warn             = (msg: string, ...args: unknown[]) => {
 
   console.warn(msg, ...args)
 }
 
-export const error            = (msg: string, ...args:any[]) => {
+export const error            = (msg: string, ...args: unknown[]) => {
 
   console.error(msg, ...args)
 }

@@ -32,8 +32,8 @@ describe('db serde', () => {
 
     const source             = { coin: Big('123456789012345678901234567890') }
 
-    const stored             = toDbJson(source) as any
-    const revived            = fromDbJson(stored) as any
+    const stored             = toDbJson(source)
+    const revived            = fromDbJson(stored)
 
     expect(stored.coin).toEqual({
       __eternlSerde:         'big.v1',
@@ -47,8 +47,8 @@ describe('db serde', () => {
 
     const source             = { cbor: Buffer.from('deadbeef', 'hex') }
 
-    const stored             = toDbJson(source) as any
-    const revived            = fromDbJson(stored) as any
+    const stored             = toDbJson(source)
+    const revived            = fromDbJson(stored)
 
     expect(stored.cbor).toEqual({
       __eternlSerde:         'buffer.v1',
@@ -68,10 +68,10 @@ describe('db serde', () => {
           [ Big('3') ]
         ]
       }
-    } as any
+    } as const
 
     const stored             = toDbJson(source)
-    const revived            = fromDbJson(stored) as any
+    const revived            = fromDbJson(stored)
 
     expect(revived.level1.list[0] instanceof Big).toBe(true)
     expect(revived.level1.list[1].amount instanceof Big).toBe(true)
@@ -92,9 +92,9 @@ describe('db serde', () => {
           coin:             Big('5000')
         }
       }
-    } as any
+    } as const
 
-    const revived            = fromDbJson(toDbJson(source)) as any
+    const revived            = fromDbJson(toDbJson(source))
 
     expect(revived.tx.coin instanceof Big).toBe(true)
     expect(revived.tx.f    instanceof Big).toBe(true)
@@ -113,9 +113,9 @@ describe('db serde', () => {
         Buffer.from('ffff', 'hex'),
         { amount: Big('99') }
       ]
-    } as any
+    } as const
 
-    const revived            = fromDbJson(toDbJson(source)) as any
+    const revived            = fromDbJson(toDbJson(source))
 
     expect(revived.tx.fee instanceof Big).toBe(true)
     expect(Buffer.isBuffer(revived.tx.cbor)).toBe(true)
@@ -127,13 +127,13 @@ describe('db serde', () => {
 
   it('does not mutate original input', () => {
 
-    const source             = { coin: Big('77'), nested: { fee: Big('1') } } as any
+    const source             = { coin: Big('77'), nested: { fee: Big('1') } } as const
 
     void toDbJson(source)
 
     expect(source.coin instanceof Big).toBe(true)
     expect(source.nested.fee instanceof Big).toBe(true)
-    expect((source as any).__eternlSerde).toBeUndefined()
+    expect(source).not.toHaveProperty('__eternlSerde')
   })
 
   it('keeps untagged legacy strings unchanged', () => {
@@ -150,10 +150,11 @@ describe('db serde', () => {
     const revived            = fromDbJson({
       __eternlSerde:         'big.v1',
       v:                     '42'
-    } as any) as any
+    })
 
-    expect(revived instanceof Big).toBe(true)
+    if (!(revived instanceof Big)) { throw new Error('Expected a Big value') }
+
     expect(revived.eq(42)).toBe(true)
-    expect((revived as any).additionalInfo).toBeUndefined()
+    expect(revived).not.toHaveProperty('additionalInfo')
   })
 })

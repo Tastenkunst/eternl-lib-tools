@@ -1,1 +1,1 @@
-export const isNumber         = (n: any): boolean => Number(n) === n
+export const isNumber         = (n: unknown): n is number => typeof n === 'number' && !Number.isNaN(n)

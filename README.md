@@ -39,6 +39,12 @@ Big constructor as the package when serializing values.
 By default, `toUIJson` strips buffers. Pass `false` as its second argument to
 preserve buffers throughout nested objects and arrays.
 
+`json` clones JSON-compatible data. The returned type reflects `toJSON` results
+such as dates and Big values serialized to strings. Functions and undefined
+values disappear from objects and become null in arrays. `deepMerge` mutates
+its target and returns a record with unknown values. Check the shape of the
+merged fields before using them.
+
 ## Development
 
 Use Node.js 24 and the pnpm version pinned in `package.json`.

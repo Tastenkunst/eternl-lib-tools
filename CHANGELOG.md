@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Preserve array element and JSON clone types, accept unknown inputs for logging and guards, and type dynamic merge results as records. Keep later items when copying sparse lists and decode nested datum lists and zero or empty map keys.
 - Include the changelog in the npm archive so the package index works offline. Reject unsafe numeric metadata inputs and preserve nested buffers when byte stripping is disabled.
 
 ## 0.70.1

@@ -281,75 +281,89 @@ export const createCborMetadataJsonFromJson = (
   return createCborMetadataMetadatumJsonFromJson(source)
 }
 
-export const createJsonFromCborJson = (source: any, target: any, index?: number, doDecodeHex: boolean = true): void => {
+const readDatumKey            = (key: unknown, doDecodeHex: boolean): string | undefined => {
+
+  if (!isPlainObject(key))    { return undefined }
+
+  if (typeof key.bytes === 'string') { return doDecodeHex ? decodeHex(key.bytes) : key.bytes }
+  if (typeof key.string === 'string') { return key.string }
+
+  if (typeof key.int === 'number' || typeof key.int === 'bigint' || typeof key.int === 'string') {
+
+    return String(key.int)
+  }
+
+  return undefined
+}
+
+const readDatumValue          = (source: unknown, doDecodeHex: boolean): unknown => {
+
+  if (!isPlainObject(source)) { return undefined }
+
+  if (typeof source.bytes === 'string') { return doDecodeHex ? decodeHex(source.bytes) : prefix0x(source.bytes) }
+  if ('int' in source)        { return source.int }
+  if ('string' in source)     { return source.string }
+
+  if (Array.isArray(source.list) || Array.isArray(source.map)) {
+
+    const child               = Array.isArray(source.list) ? new Array<unknown>(source.list.length) : {}
+
+    createJsonFromCborJson(source, child, undefined, doDecodeHex)
+
+    return child
+  }
+
+  return undefined
+}
+
+// Populate an existing application record or list from ledger-style datum JSON.
+export const createJsonFromCborJson = (
+  source:                     unknown,
+  target:                     object,
+  index?:                     number,
+  doDecodeHex:                boolean = true,
+): void => {
+
+  if (!isPlainObject(source)) { return }
 
   try {
 
-    if ('bytes' in source && !Number.isNaN(index)) {              // raw bytes value, must be an array, decode hex
+    if (Array.isArray(source.map)) {
 
-      target[index!]          = doDecodeHex ? decodeHex(source.bytes) : prefix0x(source.bytes)
+      for (const entry of source.map) {
 
-    } else if ('int' in source && !Number.isNaN(index)) {         // raw int value, must be an array
-
-      target[index!]          = source.int
-
-    } else if ('string' in source && !Number.isNaN(index)) {      // raw string value, must be an array
-
-      target[index!]          = source.string
-
-    } else if (source?.k?.bytes || source?.k?.string || source?.k?.int) { // key/value pair
-
-      const key               = source?.k?.bytes ? (doDecodeHex ? decodeHex(source.k.bytes) : source.k.bytes) : source?.k?.string || source?.k?.int.toString()
-      const value             = source.v
-
-      if ('bytes' in value) {                                     // bytes value, decode hex
-
-        target[key]           = doDecodeHex ? decodeHex(value.bytes) : prefix0x(value.bytes)
-
-      } else if ('int' in value) {                                // int value
-
-        target[key]           = value.int
-
-      } else if ('string' in value) {                             // string value
-
-        target[key]           = value.string
-
-      } else if ('list' in value) {                               // array, init array and recursively add entries
-
-        target[key]           = new Array(value.list.length)
-
-        createJsonFromCborJson(value, target[key], index, doDecodeHex)
-
-      } else if ('map' in value) {                                // map, init object and recursively parse
-
-        target[key]           = {}
-
-        createJsonFromCborJson(value, target[key], index, doDecodeHex)
+        createJsonFromCborJson(entry, target, undefined, doDecodeHex)
       }
 
-    } else if ('map' in source) {                                 // object in list format
-
-      for (let i = 0; i < source.map.length; i++) {
-
-        createJsonFromCborJson(source.map[i], target, index, doDecodeHex)
-      }
-
-    } else if ('list' in source) {                                // array
-
-      for (let i = 0; i < source.list.length; i++) {
-
-        if ('map' in source.list[i]) {                            // array of objects
-
-          target[i]             = {}
-
-          createJsonFromCborJson(source.list[i], target[i], index, doDecodeHex)
-
-        } else {                                                  // array of raw values
-
-          createJsonFromCborJson(source.list[i], target, i, doDecodeHex)
-        }
-      }
+      return
     }
 
-  } catch (e: any) { }
+    if (Array.isArray(source.list)) {
+
+      for (const [i, item] of source.list.entries()) {
+
+        const value           = readDatumValue(item, doDecodeHex)
+
+        if (value !== undefined) { Reflect.set(target, i, value) }
+      }
+
+      return
+    }
+
+    const key                 = 'k' in source ? readDatumKey(source.k, doDecodeHex) : index
+
+    if (key === undefined || Number.isNaN(key)) { return }
+
+    const value               = readDatumValue('k' in source ? source.v : source, doDecodeHex)
+
+    if (value !== undefined) {
+
+      Object.defineProperty(target, key, { value, writable: true, enumerable: true, configurable: true })
+    }
+  }
+
+  catch {
+
+    // This legacy adapter skips unreadable entries and keeps the remaining data.
+  }
 }

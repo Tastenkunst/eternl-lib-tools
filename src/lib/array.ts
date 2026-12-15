@@ -1,4 +1,4 @@
-export const replaceItemsInList     = (list: any[], itemList: any[], doSplice: boolean = true) => {
+export const replaceItemsInList = <T>(list: T[], itemList: readonly NoInfer<T>[], doSplice: boolean = true) => {
 
   let i                       = 0
 
@@ -16,7 +16,7 @@ export const replaceItemsInList     = (list: any[], itemList: any[], doSplice: b
   // e.g., filteredList.splice(0, filteredList.length, ...utxoList)
   for (let k = 0; k < itemList.length; k++, i++) {
 
-    list[i]                   = itemList[k]
+    list[i]                   = itemList[k]!
   }
 }
 
@@ -42,10 +42,10 @@ export const removeMissingNumbersFromArray = (dst: number[], src: number[]) => {
   }
 }
 
-export const copyToNewArray         = (_utxoList: any[]) => {
+export const copyToNewArray   = <T>(_utxoList: readonly T[]): T[] => {
 
   const numUtxos              = _utxoList.length
-  const utxoList              = new Array<any>(numUtxos)
+  const utxoList              = new Array<T>(numUtxos)
 
   let numActualUtxos          = 0
 
@@ -55,7 +55,7 @@ export const copyToNewArray         = (_utxoList: any[]) => {
 
     if (utxo)  {
 
-      utxoList[i]             = utxo
+      utxoList[numActualUtxos] = utxo
 
       numActualUtxos++
     }
@@ -71,7 +71,7 @@ export const isSameArray      = <T>(a1: T[], a2: T[]): boolean => {
   return a1.length === a2.length && a1.every((v, i) => v === a2[i])
 }
 
-export const removeDuplicates       = (array: any[]) => {
+export const removeDuplicates = <T>(array: T[]) => {
 
   for (let i = array.length - 1; i >= 0; i--) {
 
