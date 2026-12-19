@@ -1,6 +1,6 @@
 {
   "name": "@eternl/tools",
-  "version": "0.73.0",
+  "version": "0.74.0",
   "description": "Bech32, BLAKE2b, hex, logging and JSON utilities for TypeScript.",
   "license": "Apache-2.0",
   "repository": {
@@ -51,7 +51,7 @@
     "version-packages": "changeset version"
   },
   "dependencies": {
-    "@eternl/big": "0.73.0"
+    "@eternl/big": "0.74.0"
   },
   "peerDependencies": {
     "@noble/hashes": "2.4.0",
